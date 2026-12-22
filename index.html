@@ -4,34 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HDP +12 Versión Llega</title>
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#121414;--card:#f2efe6;--ink:#161616;--tx:#eeebe2;--g:#22c55e;--am:#f59e0b}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(#ffffff0a 1px,transparent 1px) 0 0/6px 6px;color:var(--tx);font:20px 'Patrick Hand',cursive}
-main{max-width:620px;margin:auto;padding:64px 14px 30px;text-align:center}
-h1,h2,.mk{font-family:'Permanent Marker',cursive;font-weight:400}
-h1{font-size:clamp(44px,14vw,84px);line-height:1;transform:rotate(-3deg);margin:12vh 0 40px}
-button,input{font:600 16px system-ui,sans-serif;padding:12px 18px;border-radius:8px;border:2px solid var(--tx);background:none;color:var(--tx);margin:5px;max-width:100%}
-button{cursor:pointer;transition:.2s}
-button:disabled{opacity:.35}
-.pri{background:var(--g);border-color:var(--g);color:#06210f}
-.sug{border-color:var(--am);box-shadow:0 0 14px var(--am)}
-.card{display:block;width:100%;text-align:left;position:relative;background:var(--card);color:var(--ink);font:21px 'Patrick Hand',cursive;border:4px solid var(--card);padding:14px 40px 14px 14px;margin:8px 0;border-radius:10px;transition:.25s}
-.q{background:#000;color:#fff;border:2px solid #fff;font:24px 'Permanent Marker',cursive}
-.sel{border-color:var(--g);transform:translateY(-6px);box-shadow:0 8px 0 #22c55e55}
-.card b{position:absolute;right:12px;top:10px;color:#15803d}
-.new{animation:deal .45s both}
-.out{transform:translateY(-60vh) rotate(8deg);opacity:0}
-@keyframes deal{from{transform:translateY(60px) rotate(-6deg);opacity:0}}
-#bar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;background:#121414ee;z-index:2}
-#bar button{padding:8px 10px;margin:6px}
-#st{color:var(--am);min-height:24px}
-table{width:100%;border-collapse:collapse;margin:14px 0}
-td{padding:6px;border-bottom:1px dashed #555;text-align:left}
-td+td{text-align:right}
+:root{--g:#2ecc55;--am:#ffd23f;--ink:#23305c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--ink);font:700 18px Nunito,system-ui,sans-serif;background:radial-gradient(circle at 88% 9%,#ffe45c 0 34px,#ffe45c55 35px 52px,transparent 53px),radial-gradient(ellipse 130px 42px at 12% 16%,#fff 98%,transparent),radial-gradient(ellipse 100% 130px at 20% 108%,#6fd35c 98%,transparent),radial-gradient(ellipse 110% 100px at 90% 106%,#4fbf4a 98%,transparent),linear-gradient(#6ecbff,#d8f4ff) fixed}
+main{max-width:480px;margin:auto;padding:72px 16px 90px;text-align:center}
+h1,h2,.mk{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800}
+h1{font-size:clamp(36px,11vw,56px);line-height:1;margin:22px 0 30px;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
+h2{margin:18px 0 8px;font-size:30px}
+button,input{font:800 18px 'Baloo 2',system-ui,sans-serif;border:4px solid var(--ink);border-radius:99px;padding:11px 20px;margin:7px 4px;max-width:100%}
+button{cursor:pointer;color:var(--ink);background:#fff;box-shadow:0 6px 0 var(--ink);transition:transform .2s cubic-bezier(.3,2,.6,1),opacity .2s}
+button:active:not(:disabled){transform:translateY(5px) scale(.97);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible,input:focus-visible{outline:4px solid #ff5d8f;outline-offset:3px}
+button:disabled{opacity:.5}
+input{width:100%;text-align:center;background:#fff;color:var(--ink)}
+.pri{background:#ff8a3d;font-size:21px}
+#bGo,#bEnter,.pri[data-a]{width:100%}
+.sug{background:var(--am);box-shadow:0 6px 0 var(--ink),0 0 0 8px #fff}
+.card{display:block;width:100%;margin:13px 0;padding:16px 46px;position:relative;text-align:center;line-height:1.3;font:800 20px 'Baloo 2',system-ui,sans-serif;color:var(--ink);background:#ffd23f;border:4px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink)}
+.card:nth-of-type(5n+2){background:#ff9ec4}.card:nth-of-type(5n+3){background:#8ee3ff}.card:nth-of-type(5n+4){background:#c7a6ff}.card:nth-of-type(5n){background:#ffb270}
+.card.q{background:#fff;font-size:24px;padding:34px 20px 22px;margin-top:28px;border:5px dashed #ff5d8f;box-shadow:0 8px 24px #23305c33}
+.pill{position:absolute;top:-19px;left:50%;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;background:#ff5d8f;color:var(--ink);font-size:16px;padding:3px 18px;border-radius:99px;border:4px solid var(--ink)}
+.card.sel,.card.win{background:var(--g);transform:rotate(-2deg) scale(1.03)}
+.card.win::after,.card.sel::before{content:'⭐';position:absolute;left:12px;top:50%;margin-top:-13px}
+.card b{position:absolute;right:12px;top:50%;margin-top:-17px;width:34px;height:34px;line-height:28px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.new{animation:deal .5s cubic-bezier(.3,1.6,.6,1) backwards}
+.card.out{transform:translateY(-60vh) rotate(20deg) scale(.5);opacity:0}
+@keyframes deal{from{transform:translateY(60px) scale(.6) rotate(-10deg);opacity:0}}
+.play{padding:2px 10px;margin:14px 0;border-radius:30px;border:4px dashed var(--ink);background:#fff8;cursor:pointer}
+.play.on{border-style:solid;background:#2ecc5566}
+.hud{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.hud span{background:#fff;border:3px solid var(--ink);border-radius:99px;padding:3px 14px;font-size:15px}
+#bar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:2px 8px;z-index:2}
+#bar button{padding:5px 14px;font-size:14px;border-width:3px}
+#st{min-height:24px;color:#8a1c46}
+table{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:22px}
+td{padding:10px 16px;background:#fff;text-align:left}
+td:first-child{border-radius:99px 0 0 99px}
+td+td{text-align:right;border-radius:0 99px 99px 0;font-size:22px}
+tr:first-child td{background:var(--am)}
+.fan{display:flex;justify-content:center;margin-top:20px;gap:8px}
+.fan i{width:76px;height:76px;border:5px solid var(--ink);border-radius:20px;box-shadow:0 8px 0 var(--ink);font:800 44px/66px 'Baloo 2',sans-serif;font-style:normal;background:#ff5d8f;animation:hop 2s ease-in-out 3}
+.fan i:nth-child(2){background:var(--am);animation-delay:.2s}
+.fan i:nth-child(3){background:#2ecc55;animation-delay:.4s}
+@keyframes hop{50%{transform:translateY(-14px) rotate(8deg)}}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:3}
-dialog{background:#1c1f1f;color:var(--tx);border:2px solid var(--tx);border-radius:12px;max-width:min(92vw,480px)}
+dialog{background:#fff;color:var(--ink);border:5px solid var(--ink);border-radius:30px;max-width:min(92vw,440px);padding:22px}
+dialog::backdrop{background:#23305caa}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -41,7 +61,8 @@ dialog{background:#1c1f1f;color:var(--tx);border:2px solid var(--tx);border-radi
 <main>
 <div id="st" role="status"></div>
 <section id="home">
-<h1>HDP +12<br>VERSIÓN LLEGA</h1>
+<div class="fan" aria-hidden="true"><i>H</i><i>D</i><i>P</i></div>
+<h1>+12<br>VERSIÓN LLEGA</h1>
 <button id="bGo" class="pri">COMIENZA EL JUEGO</button>
 <div style="margin-top:18vh"><button id="bHow">CÓMO SE JUEGA</button><button id="bReset">RESET</button></div>
 </section>
@@ -73,10 +94,21 @@ Una vaca en pijama|Un churro interminable|Mi foto del carné|Un hámster con car
 Unos calzoncillos de superhéroe|Una alcachofa con sueños de grandeza|Un loro que repite mis secretos|Mil patitos de goma|Una escoba con turbo|Un yogur caducado desde 1998|La verbena del pueblo|Un camello en la piscina municipal|Una empanadilla mental|Un mapache haciendo la compra
 Un bigote postizo|Una morsa con flequillo|Los deberes que se comió el perro|Un globo con forma de salchicha|Una tostada que cae por el lado bueno|Mi primo vestido de gamba|Un ovni aparcado en doble fila|Una maceta con opiniones|Un kilo de lentejas saltarinas|La wifi del pueblo
 Un tiburón con flemón|Una momia envuelta en papel higiénico|Una coliflor de peluche|Una bocina de payaso|Mi madre gritando desde la cocina|Un perro dirigiendo el tráfico|Una nube con forma de culete|Un cocodrilo en el dentista|Las chanclas con calcetines|Un marciano pidiendo la cuenta
-Una tarta voladora|Un burro influencer|La receta secreta de las albóndigas|Un saltamontes con mochila|Una bañera llena de natillas|Un fantasma con alergia|Unas gafas de buceo para ducharse|Una mofeta recién perfumada|Un melón que da consejos|Mi patata de la suerte`.split(/[|\n]/);
+Una tarta voladora|Un burro influencer|La receta secreta de las albóndigas|Un saltamontes con mochila|Una bañera llena de natillas|Un fantasma con alergia|Unas gafas de buceo para ducharse|Una mofeta recién perfumada|Un melón que da consejos|Mi patata de la suerte
+Un canguro con riñonera|Una ballena en la bañera|Mi abuelo haciendo parkour|Un queso con patas|Una cebra sin rayas|Un bocata de nubes|Una jirafa con bufanda kilométrica|Un sofá que se come las monedas|Una aspiradora enfadada|Un erizo en una fábrica de globos
+Una lechuga con superpoderes|Un moco fosforito|Una orquesta de ranas|Mi profesora de zumba|Un helado de cocido|Una alfombra voladora con gotera|Un panda dormilón|Una nevera que canta ópera|Un pijama de cuerpo entero con orejas|Una invasión de caracoles
+Un sombrero hecho de macarrones|Una foca aplaudiendo sin motivo|Un unicornio con caries|Mi reflejo sacándome la lengua|Un semáforo indeciso|Una albóndiga rodando cuesta abajo|Un búho que ronca|Una guerra de almohadas olímpica|Un pirata que se marea en barco|Una merienda de cien croquetas
+Un perezoso repartiendo pizzas|Una sardina con flotador|Un tractor tuneado|Mis legañas de campeonato|Un abrazo de oso de verdad|Una gallina ponedora de huevos fritos|Una pedorreta en estéreo|Una momia haciendo yoga|Un cubo de Rubik rebelde|Una mosca pesadísima con tutú
+Un kilo de cosquillas|Una abeja alérgica al polen|Un dragón que sopla pompas|Mi hermana acaparando el baño|Un zapato parlanchín|Una tortuga con propulsores|Un espantapájaros con miedo a los pájaros|Una fuente de chocolate averiada|Un koala con insomnio|Una peonza que no para desde el martes
+Un mono con monopatín|Una cacerola usada como casco|Un eructo con eco|Una vecina con megáfono|Un flan tembloroso de dos metros|Una ardilla con hipoteca|Un yeti en chanclas|Una sopa de letras con faltas|Un tren de gusanos|Una bicicleta que solo va hacia atrás
+Un avestruz jugando al escondite|Una croqueta del tamaño de un coche|Un grillo desafinado|Mi despertador con mala leche|Un bañador de lana|Una llama que escupe confeti|Un pingüino repartiendo abanicos|Una señora que colecciona pelusas|Un tobogán lleno de gelatina|Una zanahoria con gafas de bucear
+Un extraterrestre enganchado a las telenovelas|Una mermelada explosiva|Un conejo que saca magos de la chistera|Una estatua con cosquillas|Un pato con botas de agua|Una pizza con sabor a calcetín|Un hipopótamo bailarín de ballet|Una mochila llena de piedras curiosas|Un cerdito con hucha propia|Una siesta interrumpida por una tuba`.split(/[|\n]/);
 const Q=`Al abrir la nevera me he encontrado con ___.|El nuevo presidente de la comunidad es ___.|Mi superpoder secreto consiste en invocar ___.|En el colegio ahora enseñan a cuidar ___.|Los Reyes Magos me han traído ___.|No puedo dormir porque debajo de la cama hay ___.|La estrella de la boda fue ___.|El médico me ha recetado ___ cada ocho horas.|Se busca: ___. Se ofrece recompensa.|En el museo más famoso del mundo exponen ___.
 Lo primero que me llevaría a una isla desierta: ___.|Perdón por llegar tarde, me ha entretenido ___.|La nueva mascota de la selección es ___.|Mi próximo vídeo: unboxing de ___.|Los científicos han descubierto en Marte ___.|El ingrediente secreto de la paella de mi abuela: ___.|Para ligar no falla ___.|Este verano causará furor en la playa ___.|El mago metió la mano en la chistera y sacó ___.|La profecía lo anunció: el mundo lo salvará ___.
-En la próxima película de acción, ___ se enfrenta a ___.|Cambié ___ por ___ y salí ganando.|Mi boda soñada: ___ como testigo y ___ de banquete.|Iba tan tranquilo cuando ___ empezó a perseguir a ___.|La receta del éxito: mezclar ___ con ___.`.split(/[|\n]/);
+En la próxima película de acción, ___ se enfrenta a ___.|Cambié ___ por ___ y salí ganando.|Mi boda soñada: ___ como testigo y ___ de banquete.|Iba tan tranquilo cuando ___ empezó a perseguir a ___.|La receta del éxito: mezclar ___ con ___.
+Mi casa huele raro porque hay ___.|En la excursión perdimos el autobús por ___.|La nueva atracción del parque es ___.|Para mi cumpleaños quiero ___.|El arqueólogo desenterró ___.|En la sopa me he encontrado ___.|El alcalde ha inaugurado una estatua de ___.|Mi amigo invisible resultó ser ___.|La abuela ha aprendido a hacer ganchillo y ha tejido ___.|Nadie esperaba que ganara las elecciones ___.
+El hombre del tiempo anuncia que lloverá ___.|Mi excusa infalible: se lo ha comido ___.|En el ascensor es incomodísimo coincidir con ___.|La app más descargada del año sirve para pedir ___.|Si pudiera tener cualquier mascota elegiría ___.|El secreto de la eterna juventud es ___.|Al volver de vacaciones, en mi cama estaba ___.|La medalla de oro olímpica es para ___.|No entres al garaje, que está ___.|El nuevo sabor de helado del verano: ___.
+Se han casado ___ y ___.|En el circo actúan juntos ___ y ___.|La película más taquillera cuenta la amistad entre ___ y ___.|Sin querer he enviado ___ en vez de ___.|El duelo del siglo: ___ contra ___.`.split(/[|\n]/);
 
 const $=s=>document.querySelector(s), box=$('#game');
 const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -87,7 +119,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const range=n=>shuffle([...Array(n).keys()]);
 const status=t=>$('#st').textContent=t;
 
-let me=LS.get('hdp'), peer, conn, S, V, sel=[], lastHand=[], lastMsg=0, timer;
+let me=LS.get('hdpk'), peer, conn, S, V, sel=[], lastHand=[], lastMsg=0, timer;
 const conns=new Map();
 const isHost=()=>me?.role==='host';
 
@@ -104,7 +136,7 @@ function party(){
   [523,659,784,1046].forEach((f,i)=>tone(f,.35,.75+i*.12));
   for(let i=0;i<90;i++)tone(900+Math.random()*2500,.025,1.2+Math.random()*1.8,'sawtooth',.025);
   const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
-  const P=[...Array(160)].map((_,i)=>({x:Math.random()*c.width,y:-Math.random()*c.height,v:3+Math.random()*4,c:['#22c55e','#f59e0b','#ef4444','#fff'][i%4]}));
+  const P=[...Array(160)].map((_,i)=>({x:Math.random()*c.width,y:-Math.random()*c.height,v:3+Math.random()*4,c:['#22c55e','#f59e0b','#ff5d8f','#fff'][i%4]}));
   const end=Date.now()+3500;
   (function f(){x.clearRect(0,0,c.width,c.height);if(Date.now()>end)return;
     for(const p of P){p.y+=p.v;p.x+=Math.sin(p.y/30);x.fillStyle=p.c;x.fillRect(p.x,p.y,7,11)}requestAnimationFrame(f)})();
@@ -121,7 +153,7 @@ function viewFor(p){
     empty:!S.deck.length&&S.players.some(x=>x.hand.length<5&&!S.subs.some(s=>s.pid===x.id))};
 }
 function sync(){
-  LS.set('hdpS',{room:me.room,S});
+  LS.set('hdpkS',{room:me.room,S});
   for(const p of S.players){
     const v=viewFor(p);
     if(p.token===me.token)show(v);
@@ -162,14 +194,14 @@ function act(token,m){
 function setOn(token,on){const p=S.players.find(x=>x.token===token);if(p&&p.on!==on){p.on=on;sync()}}
 
 /* ---------- Conexión ---------- */
-const pid=()=>'hdpllega-'+me.room;
+const pid=()=>'hdpllegakids-'+me.room;
 function start(){
   clearInterval(timer);peer?.destroy();status('Conectando…');
   $('#join').hidden=true;$('#game').hidden=false;
   isHost()?host():guest();
 }
 function host(){
-  const saved=LS.get('hdpS');S=saved?.room===me.room?saved.S:newGame();
+  const saved=LS.get('hdpkS');S=saved?.room===me.room?saved.S:newGame();
   S.players.forEach(p=>p.on=p.token===me.token);
   peer=new Peer(pid());
   peer.on('open',()=>{status('');act(me.token,{t:'join',name:me.name})});
@@ -223,23 +255,23 @@ const btn=(a,t,c='',dis=false)=>`<button data-a="${a}" class="${c}" ${dis?'disab
 const cards=ids=>ids.map((i,n)=>`<div class="card">${esc(A[i])}${ids.length>1?`<b>${n+1}</b>`:''}</div>`).join('');
 function render(){
   const v=V,m=v.master===v.me,ps=v.players,mine=ps.find(p=>p.id===v.me),mp=ps.find(p=>p.id===v.master);
-  let h=`<div>Sala <span class="mk">${esc(me.room)}</span></div>`;
+  let h=`<div class="hud"><span>Sala ${esc(me.room)}</span><span>Ronda ${v.round}</span><span>⭐ ${mine.pts}</span></div>`;
   if(isHost())h+=btn('wa','Compartir por WhatsApp');
   if(v.phase==='idle'){
     const s=ps.find(p=>p.id===v.sug);
     h+=`<p>${s?'Le toca ser Máster a '+esc(s.name):'¿Quién empieza de Máster?'}</p>`+btn('master','SER MASTER',v.sug===v.me?'sug':'pri');
   }else{
-    h+=`<h2>${m?'MASTER':'Máster: '+esc(mp?.name)}</h2><div class="card q">${esc(v.q.t)}</div>`;
+    h+=`<h2>${m?'MASTER':'Máster: '+esc(mp?.name)}</h2><div class="card q"><span class="pill">${v.q.n>1?'Elige 2 cartas':'Elige 1 carta'}</span>${esc(v.q.t)}</div>`;
   }
   if(v.phase==='play'){
     if(m){
       h+=`<p>Jugadas recibidas: ${v.subs.length} de ${ps.filter(p=>p.on&&p.id!==v.me).length}</p>`;
-      h+=v.subs.map((s,i)=>`<div style="border:2px ${sel[0]===i?'solid var(--g)':'dashed #555'};border-radius:12px;padding:4px;margin:10px 0" data-s="${i}">${cards(s)}</div>`).join('');
+      h+=v.subs.map((s,i)=>`<div class="play ${sel[0]===i?'on':''}" data-s="${i}">${cards(s)}</div>`).join('');
       h+=btn('choose','ELEGIR GANADORA','pri',!sel.length)+btn('next','RONDA TERMINADA');
     }else if(mine.sent)h+='<p>Jugada enviada. Decide el Máster…</p>';
   }
   if(v.phase==='win'){
-    h+=`<h2>Gana ${esc(v.win.name)}</h2>${cards(v.win.cards)}`;
+    h+=`<h2>Gana ${esc(v.win.name)}</h2>${cards(v.win.cards).replaceAll('class="card"','class="card win"')}`;
     if(m||isHost())h+=btn('next','SIGUIENTE RONDA','pri');
   }
   if(v.phase!=='win'&&isHost()&&!m&&v.phase==='play')h+=btn('next','Anular ronda');
@@ -279,7 +311,7 @@ $('#bEnter').onclick=()=>{
   const room=code||Array.from({length:5},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[rnd(31)]).join('');
   const same=me?.room===room;
   me={name,room,token:same?me.token:uid(),role:same?me.role:code?'guest':'host'};
-  LS.set('hdp',me);start();
+  LS.set('hdpk',me);start();
 };
 $('#bHome').onclick=()=>view('home');
 $('#bHow').onclick=()=>$('#how').showModal();
