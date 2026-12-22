@@ -54,15 +54,22 @@ dialog{background:#fff;color:var(--ink);border:5px solid var(--ink);border-radiu
 dialog::backdrop{background:#23305caa}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.p{position:fixed;pointer-events:none;z-index:4;line-height:1}
+.fx .card:not(.new){animation:sway 1.6s ease-in-out infinite alternate}
+.fx .card:nth-of-type(even):not(.new){animation-delay:-1.6s}
+.fx .card.sel:not(.new),.fx .card.win{animation:throb .7s ease-in-out infinite alternate}
+.fx h1,.fx h2,.fx .pri,.fx .sug{animation:throb .9s ease-in-out infinite alternate}
+@keyframes sway{from{rotate:-1.6deg}to{rotate:1.6deg}}
+@keyframes throb{from{scale:.96;rotate:-2deg}to{scale:1.04;rotate:2deg}}
 </style>
 </head>
 <body>
-<div id="bar"><button id="bHome">Volver al inicio</button><button id="bMute">🔊 Sonido</button></div>
+<div id="bar"><button id="bHome">Volver al inicio</button><button id="bFx">✨ Efectos</button><button id="bMute">🔊 Sonido</button></div>
 <main>
 <div id="st" role="status"></div>
 <section id="home">
 <div class="fan" aria-hidden="true"><i>H</i><i>D</i><i>P</i></div>
-<h1>+12<br>VERSIÓN LLEGA</h1>
+<h1>HDP +12<br>VERSIÓN LLEGA</h1>
 <button id="bGo" class="pri">COMIENZA EL JUEGO</button>
 <div style="margin-top:18vh"><button id="bHow">CÓMO SE JUEGA</button><button id="bReset">RESET</button></div>
 </section>
@@ -327,6 +334,53 @@ const link=new URLSearchParams(location.search).get('sala')?.toUpperCase();
 if(link)$('#code').value=link;
 if(me){$('#nm').value=me.name;if(!link||link===me.room){$('#code').value=me.room;view('game');start()}}
 if(link&&(!me||me.room!==link))view('join');
+})();
+</script>
+<script>
+(()=>{
+const $=q=>document.querySelector(q),R=(a,b)=>a+Math.random()*(b-a);
+let on=!matchMedia('(prefers-reduced-motion:reduce)').matches,ac,lastQ='',won=false;
+const paint=()=>{document.body.classList.toggle('fx',on);$('#bFx').textContent=on?'✨ Efectos':'💤 Calma'};
+$('#bFx').onclick=()=>{on=!on;paint()};paint();
+const muted=()=>$('#bMute').textContent.includes('Silencio');
+function snd(a,b,d=.2,at=0,type='square',v=.07){
+  if(!ac||muted())return;
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
+  o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);
+}
+function bit(ch,x,y,dx,dy,size,ms){
+  if(!on||document.querySelectorAll('.p').length>120)return;
+  const e=document.createElement('span');e.className='p';e.textContent=ch;
+  e.style.cssText=`left:${x}px;top:${y}px;font-size:${size}px`;document.body.append(e);
+  e.animate([{transform:'translate(0,0) scale(.3)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(1.4) rotate(${R(-360,360)}deg)`,opacity:0}],{duration:ms,easing:'ease-out'}).onfinish=()=>e.remove();
+}
+const burst=(x,y,n,chars,far)=>{for(let i=0;i<n;i++)bit(chars[i%chars.length],x,y,R(-far,far),R(-far,far),R(14,30),R(500,1100))};
+const move=(frames,ms,times=1)=>on&&$('main').animate(frames,{duration:ms,iterations:times});
+const shake=n=>move([{translate:'0 0'},{translate:'-12px 6px'},{translate:'11px -7px'},{translate:'-8px -4px'},{translate:'0 0'}],250,n);
+addEventListener('pointerdown',e=>{
+  ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  if(!e.target.closest('button,.play'))return;
+  burst(e.clientX,e.clientY,12,['✨','⭐','💥','🌟'],90);
+  if(on){snd(250,R(600,1100),.18);shake(1)}
+});
+new MutationObserver(()=>{
+  const q=$('#game .card.q')?.textContent||'',w=!!$('#game .card.win');
+  if(q&&q!==lastQ&&!w){
+    move([{scale:.3,rotate:'-12deg'},{scale:1.12,rotate:'4deg'},{scale:1,rotate:'0deg'}],600);
+    if(on){snd(150,1400,.45,0,'sawtooth');burst(innerWidth/2,innerHeight/3,30,['⭐','❓','✨'],220)}
+  }
+  if(w&&!won&&on){
+    move([{scale:1},{scale:1.14},{scale:.88},{scale:1}],700,3);
+    setTimeout(()=>shake(6),2100);
+    for(let i=0;i<50;i++)setTimeout(()=>{bit('🔥',R(0,innerWidth-40),innerHeight-40,R(-40,40),-R(150,innerHeight*.8),R(28,56),R(900,1600));if(i%8===0)burst(R(40,innerWidth-40),R(80,innerHeight/2),18,['🎆','⭐','✨','🎉'],130)},i*60);
+    snd(90,30,.8,0,'sawtooth',.18);
+    for(let i=0;i<6;i++){snd(500,1200,.2,.5+i*.4);snd(1200,500,.2,.7+i*.4)}
+  }
+  lastQ=q;won=w;
+}).observe($('#game'),{childList:true});
+setInterval(()=>{if(!document.hidden)bit(['⭐','✨','💫'][R(0,3)|0],R(0,innerWidth-30),R(50,innerHeight-30),R(-30,30),R(-60,20),R(12,26),1500)},450);
 })();
 </script>
 </body>
